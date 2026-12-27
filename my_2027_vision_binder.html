@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff5f8">
+<title>My 2027 Vision Binder</title>
+<style>
+:root{--pink:#d982a8;--pink2:#f7dce7;--ink:#493642;--muted:#8b7781;--paper:#fffafd;--line:#f0dce5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff7fa,#fff 55%,#fff2f7);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:30px 18px 22px;text-align:center;background:radial-gradient(circle at top,#ffe4ee,transparent 70%)}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--pink);font-size:11px;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(34px,8vw,54px);line-height:1.05;margin:9px 0;color:#b85e86}
+header p{color:var(--muted);margin:8px auto;max-width:460px}
+main{width:min(940px,100%);margin:auto;padding:0 14px 40px}
+nav{display:flex;gap:8px;overflow:auto;padding:10px 0 16px;position:sticky;top:0;background:#fff8fbeF;backdrop-filter:blur(10px);z-index:2}
+nav button,.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:650;white-space:nowrap;cursor:pointer}
+nav button.active,.btn.primary{background:var(--pink);color:white;border-color:var(--pink)}
+.panel{display:none}.panel.active{display:block}
+.card{background:#ffffffdc;border:1px solid var(--line);border-radius:22px;padding:18px;margin:0 0 14px;box-shadow:0 8px 24px #c7799810}
+h2{font: bold 23px Georgia,serif;color:#b85e86;margin:0 0 8px}h3{font-size:16px;margin:0 0 7px}
+.sub{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.goal{background:#fff7fa;border:1px solid var(--line);border-radius:16px;padding:13px}
+label{display:block;font-size:13px;font-weight:650;margin:8px 0 5px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px;color:var(--ink);font:inherit}
+textarea{min-height:115px;resize:vertical}
+progress{width:100%;height:9px;accent-color:var(--pink)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--pink);margin-top:3px}
+.task.done span{text-decoration:line-through;color:#a996a0}
+.stat{font: bold 28px Georgia,serif;color:#b85e86}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">A little progress every day</div>
+  <h1>My 2027<br>Vision Binder ♡</h1>
+  <p>Dream • Learn • Grow — a soft pink space for the life I'm building.</p>
+</header>
+<main>
+<nav>
+<button class="active" data-tab="home">Home</button><button data-tab="goals">My goals</button><button data-tab="daily">Daily 3</button><button data-tab="money">Savings</button><button data-tab="journal">Journal</button>
+</nav>
+<section id="home" class="panel active">
+ <div class="card">
+  <div class="eyebrow" id="today"></div><h2>Welcome to your next chapter 🎀</h2>
+  <p>Start small. Keep showing up. Your progress belongs to you.</p>
+  <div class="grid">
+   <div class="goal"><div class="sub">Today's tasks</div><div class="stat" id="taskCount">0 / 3</div><progress id="taskProgress" max="3" value="0"></progress></div>
+   <div class="goal"><div class="sub">Savings recorded</div><div class="stat" id="savingTotal">₹0</div></div>
+  </div>
+ </div>
+ <div class="card"><h2>Your five pillars</h2><div class="grid" id="homeGoals"></div></div>
+ <div class="card"><h2>A reminder to yourself</h2><p>“I don't have to do everything today. I only have to take one meaningful step.”</p><p class="small">Your 5:00 AM phone alarm is the most reliable reminder. This website updates when you open it; it does not send notifications while closed.</p></div>
+</section>
+<section id="goals" class="panel">
+ <div class="card"><h2>My 2027 goals 🌷</h2><p class="sub">Update each progress bar whenever you feel you've made progress.</p><div id="goalControls"></div></div>
+ <div class="card"><h2>Learning roadmap</h2><div class="grid">
+ <div class="goal"><h3>Jan–Feb</h3>Canva & poster design</div><div class="goal"><h3>Mar–Apr</h3>Video editing</div><div class="goal"><h3>May–Jul</h3>Python foundations</div><div class="goal"><h3>Aug–Sep</h3>Crochet</div><div class="goal"><h3>Oct–Nov</h3>Drawing</div><div class="goal"><h3>December</h3>Portfolio & revision</div>
+ </div><p class="small">JavaScript can be your second programming language after Python basics.</p></div>
+</section>
+<section id="daily" class="panel">
+ <div class="card"><h2>Today's 3 achievable tasks ✨</h2><p class="sub">Exactly three small tasks. Tick them off as you finish.</p><div id="dailyTasks"></div><p class="small">The task list changes by date and your checkmarks are saved in this browser.</p></div>
+</section>
+<section id="money" class="panel">
+ <div class="card"><h2>My savings tracker 💗</h2><p class="sub">Track what you choose to save. No pressure or fixed target.</p><label for="saved">Total savings (₹)</label><input id="saved" type="number" min="0" step="1" placeholder="0"><button class="btn primary" id="saveMoney" style="margin-top:10px">Save amount</button><p class="small" id="moneyNote">Your amount is stored in this browser on this device.</p></div>
+</section>
+<section id="journal" class="panel">
+ <div class="card"><h2>My journal 📖</h2><label for="journalDate">Date</label><input id="journalDate" type="date"><label for="entry">A thought, win, lesson or gratitude note</label><textarea id="entry" placeholder="Today I learned…&#10;Something I'm proud of…&#10;Tomorrow I want to…"></textarea><button class="btn primary" id="saveEntry" style="margin-top:10px">Save journal entry</button><p class="small" id="journalNote"></p></div>
+ <div class="card"><h2>Past entries</h2><div id="entries"></div></div>
+</section>
+<footer>Made for your 2027 journey ♡<br>Data stays in this browser. Export or back up anything important.</footer>
+</main>
+<script>
+const goals=["Career & creative skills","Education & communication","Financial growth","Self-care","Healthy lifestyle"];
+const descriptions=["Canva, video editing, coding, crochet and drawing","Degree studies, spoken English and programming","Learn money skills and build a saving habit","A simple, consistent skin and hair care routine","Build strength, energy, balanced habits and good sleep"];
+const key="visionBinder2027_v1";
+let data={progress:[0,0,0,0,0],saved:0,checks:{},entries:{}};
+try{data={...data,...JSON.parse(localStorage.getItem(key)||"{}")}}catch(e){}
+function persist(){localStorage.setItem(key,JSON.stringify(data));render()}
+function dateKey(){return new Date().toLocaleDateString("en-CA")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")}));
+function taskList(){const d=new Date().getDay();const learning=["Practise Canva and make one simple poster for 20 minutes.","Practise video editing for 20 minutes.","Complete one beginner Python lesson for 20 minutes.","Practise crochet for 20 minutes.","Draw or sketch for 15 minutes.","Review one small project from a skill you learned.","Choose one skill and enjoy a relaxed 20-minute practice."][d];
+return [learning,"Practise spoken English for 10 minutes and review one college topic.","Do a comfortable movement or strength activity, then follow your simple self-care routine."]}
+function render(){
+ document.getElementById("homeGoals").innerHTML=goals.map((g,i)=>`<div class="goal"><h3>${g}</h3><div class="sub">${descriptions[i]}</div><progress max="100" value="${data.progress[i]||0}"></progress><div class="small">${data.progress[i]||0}%</div></div>`).join("");
+ document.getElementById("goalControls").innerHTML=goals.map((g,i)=>`<div style="margin:15px 0"><label>${g} — ${data.progress[i]||0}%</label><input type="range" min="0" max="100" step="5" value="${data.progress[i]||0}" data-goal="${i}"></div>`).join("");
+ document.querySelectorAll("[data-goal]").forEach(el=>el.addEventListener("input",e=>{data.progress[+e.target.dataset.goal]=+e.target.value;localStorage.setItem(key,JSON.stringify(data));document.querySelector(`#goalControls label:nth-of-type(${+e.target.dataset.goal+1})`);render()}));
+ const tasks=taskList(),checks=data.checks[dateKey()]||[false,false,false],count=checks.filter(Boolean).length;
+ document.getElementById("dailyTasks").innerHTML=tasks.map((t,i)=>`<label class="task ${checks[i]?"done":""}"><input type="checkbox" data-task="${i}" ${checks[i]?"checked":""}><span>${t}</span></label>`).join("");
+ document.querySelectorAll("[data-task]").forEach(el=>el.addEventListener("change",e=>{let c=data.checks[dateKey()]||[false,false,false];c[+e.target.dataset.task]=e.target.checked;data.checks[dateKey()]=c;persist()}));
+ document.getElementById("taskCount").textContent=`${count} / 3`;document.getElementById("taskProgress").value=count;
+ document.getElementById("savingTotal").textContent="₹"+Number(data.saved||0).toLocaleString("en-IN");
+ document.getElementById("saved").value=data.saved||0;
+ const jd=document.getElementById("journalDate");if(!jd.value)jd.value=dateKey();
+ document.getElementById("entry").value=data.entries[jd.value]||"";
+ document.getElementById("entries").innerHTML=Object.keys(data.entries).sort().reverse().map(k=>`<div class="goal" style="margin:7px 0"><b>${k}</b><p>${esc(data.entries[k])}</p></div>`).join("")||'<p class="sub">Your saved entries will appear here.</p>';
+}
+document.getElementById("saveMoney").onclick=()=>{data.saved=Math.max(0,Number(document.getElementById("saved").value)||0);persist();document.getElementById("moneyNote").textContent="Saved in this browser."};
+document.getElementById("journalDate").onchange=()=>{document.getElementById("entry").value=data.entries[document.getElementById("journalDate").value]||""};
+document.getElementById("saveEntry").onclick=()=>{data.entries[document.getElementById("journalDate").value]=document.getElementById("entry").value;persist();document.getElementById("journalNote").textContent="Your entry is saved in this browser."};
+render();
+</script>
+</body></html>
